@@ -5,6 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 import { BlogFilter } from "@/components/blog/BlogFilter";
 import { PageHero } from "@/components/layout/PageHero";
 import { BlogPage as BlogPageType, BlogPost, BlogCategory } from "@/types";
+import { placeholderBlogPosts } from "@/lib/placeholders";
+import { getPlaceholderBlogImage } from "@/lib/placeholderImages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageData = await cachedFetch<BlogPageType>(blogPageQuery, {}, { next: { tags: ["blogPage"] } });
@@ -22,6 +24,21 @@ export default async function BlogListPage() {
     cachedFetch<BlogPageType>(blogPageQuery, {}, { next: { tags: ["blogPage"] } })
   ]);
 
+  const hasRealPosts = posts && posts.length > 0;
+  const displayPosts: BlogPost[] = hasRealPosts
+    ? posts
+    : placeholderBlogPosts.map((p) => ({
+        _id: p.slug,
+        title: p.title,
+        slug: { current: p.slug },
+        excerpt: p.excerpt,
+        publishedAt: p.publishedAt,
+        category: { _id: p.category, title: p.category, slug: { current: p.category } },
+      }));
+  const localImages = hasRealPosts
+    ? undefined
+    : placeholderBlogPosts.map((_, index) => getPlaceholderBlogImage(index));
+
   return (
     <div className="flex flex-col gap-12 md:gap-16 pb-16">
       {/* Page Hero */}
@@ -32,7 +49,7 @@ export default async function BlogListPage() {
       />
 
       <div className="container mx-auto px-4">
-        <BlogFilter posts={posts} categories={categories} />
+        <BlogFilter posts={displayPosts} categories={hasRealPosts ? categories : []} localImages={localImages} />
       </div>
     </div>
   );

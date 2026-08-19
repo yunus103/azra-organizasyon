@@ -35,7 +35,7 @@ export default async function AboutPage() {
           <div className="lg:col-span-7">
             {/* If there was a body block or pageSubtitle, render it */}
             <FadeIn direction="up">
-              <h2 className="text-3xl font-bold tracking-tight mb-6">
+              <h2 className="text-3xl mb-6">
                 {data?.pageTitle || "Hakkımızda"}
               </h2>
             </FadeIn>
@@ -49,7 +49,7 @@ export default async function AboutPage() {
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             {data?.mainImage && (
               <FadeIn direction="left" delay={0.3}>
-                <div className="relative aspect-[4/3] sm:aspect-[3/2] lg:aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
+                <div className="relative aspect-[4/3] sm:aspect-[3/2] lg:aspect-[3/4] overflow-hidden border">
                   <SanityImage
                     image={data.mainImage}
                     fill

@@ -9,7 +9,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Header settings={data?.settings} navigation={data?.navigation} />
-      <main>{children}</main>
+      {/* Header artık `fixed` (flow'da yer kaplamıyor) — bu yüzden pt-20 ile telafi ediyoruz.
+          Ana sayfadaki tam ekran Hero, bu boşluğu HeroSection içinde `-mt-20` ile iptal ederek
+          header'ın altında değil, viewport'un en tepesinden başlıyor (header üzerinde şeffaf yüzer). */}
+      <main className="pt-24">{children}</main>
       <Footer settings={data?.settings} navigation={data?.navigation} />
       {data?.settings?.contactInfo?.whatsappNumber && (
         <WhatsAppButton number={data.settings.contactInfo.whatsappNumber} />

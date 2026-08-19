@@ -6,12 +6,13 @@ import {
   projectFallbackQuery,
   blogFallbackQuery,
 } from "@/sanity/lib/queries";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, getLayoutData } from "@/lib/seo";
 import { HeroSection } from "@/components/home/HeroSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { BlogSection } from "@/components/home/BlogSection";
+import { CtaSection } from "@/components/home/CtaSection";
 import { HomePage as HomePageType, Service, Project, BlogPost } from "@/types";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   // 1. First fetch the main homepage configuration
   const data = await cachedFetch<HomePageType>(homePageQuery, {}, { next: { tags: ["home", "home:featured"] } });
+  const { settings } = await getLayoutData();
 
   // 2. Determine if fallback queries are actually needed
   const needsFallbackServices = !data?.featuredServices || data.featuredServices.length === 0;
@@ -79,19 +81,22 @@ export default async function HomePage() {
         services={servicesToDisplay}
       />
 
-      {/* 4. Öne Çıkan Projeler */}
+      {/* 4. Son Blog Yazıları */}
+      <BlogSection
+        title={data?.blogTitle}
+        subtitle={data?.blogSubtitle}
+        posts={postsToDisplay}
+      />
+
+      {/* 5. Galeri (Öne Çıkan Projeler) */}
       <ProjectsSection
         title={data?.projectsTitle}
         subtitle={data?.projectsSubtitle}
         projects={projectsToDisplay}
       />
 
-      {/* 5. Son Blog Yazıları */}
-      <BlogSection
-        title={data?.blogTitle}
-        subtitle={data?.blogSubtitle}
-        posts={postsToDisplay}
-      />
+      {/* 6. İletişim CTA */}
+      <CtaSection phone={settings?.contactInfo?.phone} />
     </div>
   );
 }

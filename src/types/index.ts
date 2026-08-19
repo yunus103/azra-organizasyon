@@ -167,7 +167,7 @@ export type ProjectsPage = InnerPageWithCta;
 export interface HomePage {
   heroTitle: string;
   heroSubtitle?: string;
-  heroImage?: SanityImage;
+  heroImages?: SanityImage[];
   heroCtaLabel?: string;
   heroCtaLink?: CtaLink;
   aboutTitle?: string;

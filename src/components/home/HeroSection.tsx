@@ -1,12 +1,12 @@
 import { FadeIn } from "@/components/ui/FadeIn";
-import { SanityImage } from "@/components/ui/SanityImage";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { SanityImage as SanityImageType, CtaLink } from "@/types";
+import { HeroSlider } from "./HeroSlider";
 
 interface HeroSectionProps {
   data: {
-    heroImage?: SanityImageType;
+    heroImages?: SanityImageType[];
     heroTitle?: string;
     heroSubtitle?: string;
     heroCtaLabel?: string;
@@ -32,38 +32,30 @@ export function resolveLink(linkData?: CtaLink) {
 }
 
 export function HeroSection({ data }: HeroSectionProps) {
-  return (
-    <section className="relative min-h-[80vh] flex items-center">
-      {data?.heroImage && (
-        <div className="absolute inset-0 z-0">
-          <SanityImage
-            image={data.heroImage}
-            fill
-            sizes="100vw"
-            quality={90}
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-      )}
+  const images = (data?.heroImages || []).filter((image) => image?.asset);
 
-      <div className="relative z-10 container mx-auto px-4 py-24">
-        <FadeIn direction="up" duration={0.7}>
+  return (
+    <section className="relative -mt-24 min-h-screen flex items-end bg-ink">
+      {images.length > 0 && <HeroSlider images={images} />}
+
+      <div className="relative z-10 container mx-auto px-4 pb-20 pt-24 md:pb-28">
+        <FadeIn direction="up" duration={0.7} className="max-w-2xl">
           {data?.heroTitle && (
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 max-w-3xl">
+            <h1 className="text-4xl md:text-6xl font-display font-medium leading-[1.08] text-ivory">
               {data.heroTitle}
             </h1>
           )}
           {data?.heroSubtitle && (
-            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl">
+            <p className="mt-4 text-base md:text-lg leading-relaxed text-ivory/80 max-w-xl">
               {data.heroSubtitle}
             </p>
           )}
           {data?.heroCtaLabel && data?.heroCtaLink && (
-            <Button size="lg" render={<Link href={resolveLink(data.heroCtaLink)} />}>
-              {data.heroCtaLabel}
-            </Button>
+            <div className="mt-8">
+              <Button size="lg" render={<Link href={resolveLink(data.heroCtaLink)} />}>
+                {data.heroCtaLabel}
+              </Button>
+            </div>
           )}
         </FadeIn>
       </div>

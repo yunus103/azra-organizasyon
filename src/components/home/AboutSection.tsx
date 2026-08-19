@@ -36,13 +36,9 @@ export function AboutSection({
           {/* Sol Kolon: Metinler */}
           <div className="lg:col-span-7 space-y-6">
             <FadeIn direction="up">
-              <span className="text-sm font-semibold tracking-wider text-primary uppercase">
-                {displayTitle}
-              </span>
+              <h2 className="text-3xl md:text-4xl text-foreground">{displayTitle}</h2>
               {subtitle && (
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 text-foreground">
-                  {subtitle}
-                </h2>
+                <p className="mt-3 text-muted-foreground max-w-xl">{subtitle}</p>
               )}
             </FadeIn>
 
@@ -62,17 +58,13 @@ export function AboutSection({
           {/* Sağ Kolon: Görsel */}
           {image && (
             <div className="lg:col-span-5 relative">
-              <FadeIn direction="left" delay={0.3} className="relative">
-                {/* Decorative Elements for premium look */}
-                <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-primary/20 to-transparent blur-2xl z-0" />
-                <div className="relative aspect-[4/3] sm:aspect-[3/2] lg:aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl z-10 border bg-card">
-                  <SanityImage
-                    image={image}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+              <FadeIn direction="left" delay={0.3} className="relative aspect-[4/3] sm:aspect-[3/2] lg:aspect-[3/4] overflow-hidden border bg-card">
+                <SanityImage
+                  image={image}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </FadeIn>
             </div>
           )}

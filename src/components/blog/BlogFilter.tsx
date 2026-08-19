@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { AnimateGroup } from "@/components/ui/AnimateGroup";
 import { SanityImage } from "@/components/ui/SanityImage";
+import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { PlaceholderPhoto } from "@/components/ui/PlaceholderPhoto";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { formatDate } from "@/lib/utils";
 import { BlogPost, BlogCategory } from "@/types";
@@ -12,9 +14,11 @@ import { BlogPost, BlogCategory } from "@/types";
 interface BlogFilterProps {
   posts: BlogPost[];
   categories: BlogCategory[];
+  /** `posts` ile aynı index sırasında yerel placeholder görsel yolları (varsa). */
+  localImages?: (string | undefined)[];
 }
 
-export function BlogFilter({ posts, categories }: BlogFilterProps) {
+export function BlogFilter({ posts, categories, localImages }: BlogFilterProps) {
   const [currentCategory, setCurrentCategory] = useState<string | null>(null);
 
   // Sayfa yüklendiğinde URL'den kategoriyi al
@@ -67,19 +71,27 @@ export function BlogFilter({ posts, categories }: BlogFilterProps) {
 
       {filteredPosts?.length > 0 ? (
         <AnimateGroup key={currentCategory || "all"} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.map((post: BlogPost) => (
+          {filteredPosts.map((post: BlogPost, i) => (
             <Link key={post.slug?.current} href={`/blog/${post.slug?.current}`} className="group block">
-              <article className="border rounded-lg overflow-hidden bg-card hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
-                {post.mainImage && (
-                  <div className="relative h-48 overflow-hidden">
+              <article className="border overflow-hidden bg-card hover:border-primary transition-colors duration-300 h-full flex flex-col">
+                <div className="relative h-48 overflow-hidden">
+                  {post.mainImage ? (
                     <SanityImage
                       image={post.mainImage}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                  </div>
-                )}
+                  ) : localImages?.[i] ? (
+                    <PlaceholderPhoto
+                      src={localImages[i]!}
+                      alt={post.title}
+                      className="group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <MediaPlaceholder />
+                  )}
+                </div>
                 <div className="p-5 flex-grow flex flex-col">
                   <div className="flex items-center gap-2 mb-3">
                     {post.category && (
@@ -93,7 +105,7 @@ export function BlogFilter({ posts, categories }: BlogFilterProps) {
                       </time>
                     )}
                   </div>
-                  <h2 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                  <h2 className="text-lg mb-2 group-hover:text-primary transition-colors line-clamp-2">
                     {post.title}
                   </h2>
                   {post.excerpt && (

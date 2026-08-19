@@ -29,7 +29,7 @@ export function PageHero({
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-ink/70" />
         </div>
       ) : (
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-primary/10 via-primary/5 to-background" />
@@ -40,14 +40,14 @@ export function PageHero({
         <div className="max-w-3xl">
           <FadeIn direction="up" duration={0.6}>
             {/* Breadcrumbs */}
-            <Breadcrumbs className={`mb-6 ${backgroundImage?.asset ? "text-white/60 [&_a]:text-white/60 [&_a:hover]:text-white [&_span]:text-white" : ""}`} />
+            <Breadcrumbs className={`mb-6 ${backgroundImage?.asset ? "text-ivory/60 [&_a]:text-ivory/60 [&_a:hover]:text-ivory [&_span]:text-ivory" : ""}`} />
 
-            <h1 className={`text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 ${backgroundImage?.asset ? "text-white" : "text-foreground"}`}>
+            <h1 className={`text-4xl md:text-5xl lg:text-6xl mb-4 ${backgroundImage?.asset ? "text-ivory" : "text-foreground"}`}>
               {title}
             </h1>
-            
+
             {subtitle && (
-              <p className={`text-lg md:text-xl font-normal leading-relaxed ${backgroundImage?.asset ? "text-white/80" : "text-muted-foreground"}`}>
+              <p className={`text-lg md:text-xl leading-relaxed ${backgroundImage?.asset ? "text-ivory/80" : "text-muted-foreground"}`}>
                 {subtitle}
               </p>
             )}

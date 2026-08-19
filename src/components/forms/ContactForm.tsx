@@ -98,7 +98,7 @@ export function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-      {formTitle && <h2 className="text-2xl font-bold">{formTitle}</h2>}
+      {formTitle && <h2 className="text-2xl">{formTitle}</h2>}
 
       {/* Honeypot — spam botları için gizli alan */}
       <div className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" aria-hidden="true">

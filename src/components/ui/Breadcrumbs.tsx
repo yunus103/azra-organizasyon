@@ -11,6 +11,15 @@ type BreadcrumbItem = {
   active?: boolean;
 };
 
+// Sabit rota segmentleri için özel etiketler (örn. /projeler artık "Galeri" olarak gösteriliyor).
+const SEGMENT_LABELS: Record<string, string> = {
+  projeler: "Galeri",
+  hizmetler: "Hizmetler",
+  blog: "Blog",
+  iletisim: "İletişim",
+  hakkimizda: "Hakkımızda",
+};
+
 export function Breadcrumbs({ items, className = "" }: { items?: BreadcrumbItem[], className?: string }) {
   const pathname = usePathname();
   
@@ -19,10 +28,10 @@ export function Breadcrumbs({ items, className = "" }: { items?: BreadcrumbItem[
     const paths = pathname.split("/").filter((path) => path !== "");
     const breadcrumbs: BreadcrumbItem[] = paths.map((path, index) => {
       const href = `/${paths.slice(0, index + 1).join("/")}`;
-      // Slug temizliği (tireleri boşluk yap, baş harfleri büyüt)
-      const label = path
-        .replace(/-/g, " ")
-        .replace(/\b\w/g, (l) => l.toUpperCase());
+      // Sabit rota segmentleri için özel etiket, yoksa slug temizliği (tireleri boşluk yap, baş harfleri büyüt)
+      const label =
+        SEGMENT_LABELS[path] ||
+        path.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
         
       return { label, href, active: index === paths.length - 1 };
     });

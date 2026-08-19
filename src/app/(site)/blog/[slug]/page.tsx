@@ -5,12 +5,16 @@ import { blogPostBySlugQuery, blogSlugsQuery } from "@/sanity/lib/queries";
 import { buildMetadata, getLayoutData } from "@/lib/seo";
 import { RichText } from "@/components/ui/RichText";
 import { SanityImage } from "@/components/ui/SanityImage";
+import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { PlaceholderPhoto } from "@/components/ui/PlaceholderPhoto";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { JsonLd, articleJsonLd } from "@/components/seo/JsonLd";
 import { formatDate } from "@/lib/utils";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { blogRelatedPostsQuery } from "@/sanity/lib/queries";
+import { placeholderBlogPosts } from "@/lib/placeholders";
+import { getPlaceholderBlogImage } from "@/lib/placeholderImages";
 
 import { BlogPost } from "@/types";
 
@@ -32,20 +36,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     { slug },
     { next: { tags: [`blog:detail:${slug}`, "blog:categories"] } }
   );
-  if (!post) return {};
-  
-  const baseSeo = await buildMetadata({
-    title: post.title,
-    description: post.excerpt,
-    canonicalPath: `/blog/${slug}`,
-    pageSeo: post.seo,
-  });
+  if (post) {
+    const baseSeo = await buildMetadata({
+      title: post.title,
+      description: post.excerpt,
+      canonicalPath: `/blog/${slug}`,
+      pageSeo: post.seo,
+    });
 
-  if (post.seoTags?.length) {
-    baseSeo.keywords = post.seoTags;
+    if (post.seoTags?.length) {
+      baseSeo.keywords = post.seoTags;
+    }
+
+    return baseSeo;
   }
 
-  return baseSeo;
+  const placeholder = placeholderBlogPosts.find((p) => p.slug === slug);
+  if (!placeholder) return {};
+  return buildMetadata({
+    title: placeholder.title,
+    description: placeholder.excerpt,
+    canonicalPath: `/blog/${slug}`,
+    noIndex: true,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -59,7 +72,50 @@ export default async function BlogPostPage({ params }: Props) {
     getLayoutData(),
   ]);
 
-  if (!post) notFound();
+  if (!post) {
+    // Sanity'de kayıt yoksa: örnek placeholder içerikle göster (arama motorlarına kapalı)
+    const placeholderIndex = placeholderBlogPosts.findIndex((p) => p.slug === slug);
+    const placeholder = placeholderBlogPosts[placeholderIndex];
+    if (!placeholder) notFound();
+    const placeholderImage = getPlaceholderBlogImage(placeholderIndex);
+
+    return (
+      <article className="container mx-auto px-4 py-16 max-w-3xl break-words overflow-x-hidden">
+        <FadeIn direction="up">
+          <Button variant="ghost" className="mb-8 -ml-2" render={<Link href="/blog" />}>
+            {"← Blog'a Dön"}
+          </Button>
+
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-xs font-medium px-3 py-1 bg-primary/10 text-primary rounded-full">
+              {placeholder.category}
+            </span>
+            <time className="text-sm text-muted-foreground block">
+              {formatDate(placeholder.publishedAt)}
+            </time>
+          </div>
+
+          <h1 className="text-4xl mb-6 pt-2">{placeholder.title}</h1>
+        </FadeIn>
+
+        <FadeIn delay={0.15}>
+          <div className="relative h-64 md:h-96 overflow-hidden mb-12 border">
+            {placeholderImage ? (
+              <PlaceholderPhoto src={placeholderImage} alt={placeholder.title} sizes="(max-width: 768px) 100vw, 800px" priority />
+            ) : (
+              <MediaPlaceholder />
+            )}
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.25} className="prose prose-lg max-w-none">
+          {placeholder.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </FadeIn>
+      </article>
+    );
+  }
 
   let relatedPosts: BlogPost[] = [];
   if (post.category?._id) {
@@ -96,12 +152,12 @@ export default async function BlogPostPage({ params }: Props) {
             )}
           </div>
 
-          <h1 className="text-4xl font-bold mb-6 pt-2">{post.title}</h1>
+          <h1 className="text-4xl mb-6 pt-2">{post.title}</h1>
         </FadeIn>
 
         {post.mainImage && (
           <FadeIn delay={0.15}>
-            <div className="relative h-64 md:h-96 rounded-xl overflow-hidden mb-12">
+            <div className="relative h-64 md:h-96 overflow-hidden mb-12 border">
               <SanityImage
                 image={post.mainImage}
                 fill
@@ -135,28 +191,30 @@ export default async function BlogPostPage({ params }: Props) {
         {relatedPosts?.length > 0 && (
           <FadeIn delay={0.4}>
             <div className="mt-20 pt-10 border-t border-border">
-              <h2 className="text-2xl font-bold mb-8 font-bankgothic">İlgili Yazılar</h2>
+              <h2 className="text-2xl mb-8">İlgili Yazılar</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {relatedPosts.map((rPost: BlogPost) => (
-                  <Link key={rPost.slug?.current} href={`/blog/${rPost.slug?.current}`} className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl">
+                  <Link key={rPost.slug?.current} href={`/blog/${rPost.slug?.current}`} className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <article className="overflow-hidden h-full flex flex-col">
-                      {rPost.mainImage && (
-                        <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-muted">
+                      <div className="relative aspect-[4/3] overflow-hidden mb-4 border bg-muted">
+                        {rPost.mainImage ? (
                           <SanityImage
                             image={rPost.mainImage}
                             fill
                             sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                           />
-                        </div>
-                      )}
+                        ) : (
+                          <MediaPlaceholder />
+                        )}
+                      </div>
                       <div className="flex-grow flex flex-col">
                         {rPost.publishedAt && (
                           <time className="text-xs text-muted-foreground mb-2 tracking-widest uppercase">
                             {formatDate(rPost.publishedAt)}
                           </time>
                         )}
-                        <h3 className="text-lg font-bold mb-2 font-bankgothic group-hover:text-primary transition-colors line-clamp-2">
+                        <h3 className="text-lg mb-2 group-hover:text-primary transition-colors line-clamp-2">
                           {rPost.title}
                         </h3>
                         <div className="mt-auto pt-2">

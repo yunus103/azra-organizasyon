@@ -29,7 +29,7 @@ export const homePageQuery = groq`*[_type == "homePage"][0] {
     manual,
     internal->{ _type, "slug": slug.current }
   },
-  heroImage { asset->{ _id, url, metadata { lqip, dimensions } }, alt, hotspot, crop },
+  heroImages[] { asset->{ _id, url, metadata { lqip, dimensions } }, alt, hotspot, crop },
   aboutTitle, aboutSubtitle, aboutText,
   aboutImage { asset->{ _id, url, metadata { lqip, dimensions } }, alt, hotspot, crop },
   aboutCtaLabel, aboutCtaLink,

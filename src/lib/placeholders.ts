@@ -176,3 +176,22 @@ export const placeholderBlogPosts: PlaceholderBlogPost[] = [
     ],
   },
 ];
+
+export interface PlaceholderAbout {
+  title: string;
+  subtitle: string;
+  paragraphs: string[];
+  mainImage: string;
+}
+
+export const placeholderAbout: PlaceholderAbout = {
+  title: "Hakkımızda",
+  subtitle: "Boğaziçi'nin tarihi kasırlarında, 14 yıllık tecrübemizle hayalinizdeki daveti zarafetle hayata geçiriyoruz.",
+  paragraphs: [
+    "Azra Organizasyon, Boğaziçi'nin tarihi kasırlarında, asırlık yalılarında ve İstanbul'un seçkin davet mekanlarında unutulmaz anlara imza atmak amacıyla kuruldu. 14 yılı aşkın süredir; güven, estetik ve kusursuz zamanlama ilkelerimizle yüzlerce çiftin ve kurumun en özel anlarına eşlik ettik.",
+    "Düğün, nişan, söz merasimi ve kurumsal etkinliklerde; mekan seçiminden konsept geliştirmeye, çiçek aranjmanlarından masa düzenine, ses-ışık sistemlerinden gün akışının eksiksiz yönetilmesine kadar her aşamayı büyük bir titizlikle planlıyoruz. Her daveti, mekana ve sahibinin hikayesine özel butik bir yaklaşımla ele alıyoruz.",
+    "Tarihi atmosferlerin asaletini çağdaş ve zarif dokunuşlarla harmanlayarak, hem sizin hem de konuklarınızın hafızalarında iz bırakacak kusursuz bir deneyim sunuyoruz.",
+  ],
+  mainImage: "/placeholders/galeri/WhatsApp Image 2026-08-19 at 11.58.43 (1).jpeg",
+};
+

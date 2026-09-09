@@ -4,12 +4,12 @@ import { client, cachedFetch } from "@/sanity/lib/client";
 import { projectsPageQuery, projectListQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
-import { SanityImage } from "@/components/ui/SanityImage";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { AnimateGroup } from "@/components/ui/AnimateGroup";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ProjectsPage as ProjectsPageType, Project } from "@/types";
+import { getPlaceholderGalleryImages } from "@/lib/placeholderImages";
+import { ProjectsGalleryGrid, GalleryGridCard } from "@/components/projects/ProjectsGalleryGrid";
 
 const getProjectsPageData = cache(
   (): Promise<ProjectsPageType> =>
@@ -31,6 +31,18 @@ export default async function ProjectsHubPage() {
     getProjectsPageData(),
   ]);
 
+  const hasRealProjects = projects && projects.length > 0;
+  const cards: GalleryGridCard[] = hasRealProjects
+    ? projects.map((project: Project) => ({
+        key: project.slug?.current || project.title || Math.random().toString(),
+        title: project.title,
+        image: project.mainImage,
+      }))
+    : getPlaceholderGalleryImages().map((src) => ({
+        key: src,
+        placeholderImage: src,
+      }));
+
   return (
     <div className="flex flex-col gap-12 md:gap-16 pb-16">
       {/* Page Hero */}
@@ -41,24 +53,12 @@ export default async function ProjectsHubPage() {
       />
 
       <div className="container mx-auto px-4">
-        {projects && projects.length > 0 ? (
-          <AnimateGroup className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-            {projects.map((project: Project) => (
-              <Link key={project.slug?.current} href={`/projeler/${project.slug?.current}`} className="group block relative aspect-square overflow-hidden border">
-                {project.mainImage && (
-                  <SanityImage
-                    image={project.mainImage}
-                    fill
-                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <h2 className="text-ivory text-sm line-clamp-2">{project.title}</h2>
-                </div>
-              </Link>
-            ))}
-          </AnimateGroup>
+        {cards.length > 0 ? (
+          <ProjectsGalleryGrid
+            cards={cards}
+            columnsClassName="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
+            aspectRatioClassName="aspect-square"
+          />
         ) : (
           <FadeIn>
             <p className="text-muted-foreground text-center py-16">Henüz eklenmiş bir galeri kaydı bulunmuyor.</p>

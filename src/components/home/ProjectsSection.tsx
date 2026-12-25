@@ -51,7 +51,7 @@ export function ProjectsSection({
             <ProjectsGalleryGrid cards={cards} />
 
             <FadeIn delay={0.2} className="text-center pt-4">
-              <Button variant="outline" size="lg" render={<Link href="/projeler" />}>
+              <Button variant="outline" size="lg" render={<Link prefetch={false} href="/projeler" />}>
                 Tüm Fotoğrafları Gör
               </Button>
             </FadeIn>

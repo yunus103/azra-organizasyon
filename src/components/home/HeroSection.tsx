@@ -52,7 +52,7 @@ export function HeroSection({ data }: HeroSectionProps) {
           )}
           {data?.heroCtaLabel && data?.heroCtaLink && (
             <div className="mt-8">
-              <Button size="lg" render={<Link href={resolveLink(data.heroCtaLink)} />}>
+              <Button size="lg" render={<Link prefetch={false} href={resolveLink(data.heroCtaLink)} />}>
                 {data.heroCtaLabel}
               </Button>
             </div>

@@ -91,6 +91,7 @@ export function Footer({ settings, navigation }: { settings: SiteSettings; navig
               <nav className="space-y-2">
                 {footerLinks.map((item, i) => (
                   <Link
+                    prefetch={false}
                     key={i}
                     href={resolveHref(item)}
                     target={item.openInNewTab ? "_blank" : undefined}

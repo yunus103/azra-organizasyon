@@ -74,7 +74,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
       )}
     >
       <div className="container mx-auto flex h-24 items-center justify-between px-4">
-        <Link href="/" className="flex items-center group h-full">
+        <Link prefetch={false} href="/" className="flex items-center group h-full">
           <div
             className={cn(
               "relative flex items-center justify-start transition-all duration-200 group-hover:scale-[1.02] active:scale-95 h-full py-3 max-w-[260px] md:max-w-[480px]",
@@ -143,7 +143,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
           >
             {/* Top Bar inside Overlay */}
             <div className="flex h-24 shrink-0 items-center justify-between px-6 border-b border-border">
-              <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center h-full">
+              <Link prefetch={false} href="/" onClick={() => setMenuOpen(false)} className="flex items-center h-full">
                 <div className="relative flex items-center h-full py-3 max-w-[220px]">
                   {settings?.logo ? (
                     <SanityImage
@@ -186,6 +186,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
                       className="flex flex-col"
                     >
                       <Link
+                        prefetch={false}
                         href={resolveHref(item)}
                         onClick={() => setMenuOpen(false)}
                         className={cn(
@@ -218,6 +219,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
                         <div className="flex flex-col gap-2 pl-4 border-l-2 border-primary/20 mt-2 mb-2 ml-1">
                           {item.subLinks.map((sub, j) => (
                             <Link
+                              prefetch={false}
                               key={j}
                               href={resolveHref(sub)}
                               onClick={() => setMenuOpen(false)}
@@ -262,7 +264,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
                 <Button
                   size="lg"
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-sm"
-                  render={<Link href="/iletisim" onClick={() => setMenuOpen(false)} />}
+                  render={<Link prefetch={false} href="/iletisim" onClick={() => setMenuOpen(false)} />}
                 >
                   Teklif Alın
                 </Button>
@@ -302,6 +304,7 @@ function DesktopNavItem({
   if (!item.subLinks || item.subLinks.length === 0) {
     return (
       <Link
+        prefetch={false}
         href={resolveHref(item)}
         target={item.openInNewTab ? "_blank" : undefined}
         rel={item.openInNewTab ? "noopener noreferrer" : undefined}
@@ -319,6 +322,7 @@ function DesktopNavItem({
       onMouseLeave={() => setIsOpen(false)}
     >
       <Link
+        prefetch={false}
         href={resolveHref(item)}
         className={cn("flex items-center gap-1 text-[15px] font-medium transition-colors", linkColor)}
       >
@@ -342,6 +346,7 @@ function DesktopNavItem({
                 const subActive = pathname === resolveHref(sub);
                 return (
                   <Link
+                    prefetch={false}
                     key={j}
                     href={resolveHref(sub)}
                     target={sub.openInNewTab ? "_blank" : undefined}

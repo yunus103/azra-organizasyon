@@ -25,7 +25,7 @@ export function CtaSection({ phone }: CtaSectionProps) {
               variant="outline"
               size="lg"
               className="border-line-on-ink text-ivory hover:bg-ivory/10 hover:text-ivory"
-              render={<Link href="/iletisim" />}
+              render={<Link prefetch={false} href="/iletisim" />}
             >
               Teklif Formu
             </Button>

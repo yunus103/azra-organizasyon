@@ -66,7 +66,7 @@ export default async function ServicesHubPage() {
           return (
             <AnimateGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {cards.map((card) => (
-                <Link key={card.key} href={card.href} className="group block">
+                <Link prefetch={false} key={card.key} href={card.href} className="group block">
                   <article className="border overflow-hidden bg-card hover:border-primary transition-colors duration-300 h-full flex flex-col">
                     <div className="relative aspect-video overflow-hidden">
                       {card.image ? (
@@ -113,7 +113,7 @@ export default async function ServicesHubPage() {
             <p className="text-ivory/70 mb-8 max-w-xl mx-auto">
               Mekan seçiminden davet gününe kadar yanınızdayız — hemen iletişime geçin.
             </p>
-            <Button size="lg" render={<Link href={pageData.ctaLink} />}>
+            <Button size="lg" render={<Link prefetch={false} href={pageData.ctaLink} />}>
               {pageData.ctaLabel}
             </Button>
           </FadeIn>

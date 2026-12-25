@@ -64,7 +64,7 @@ export function BlogSection({
         <div className="space-y-12">
           <AnimateGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {cards.map((card) => (
-              <Link key={card.key} href={card.href} className="group block">
+              <Link prefetch={false} key={card.key} href={card.href} className="group block">
                 <article className="border overflow-hidden bg-card hover:border-primary transition-colors duration-300 h-full flex flex-col">
                   <div className="relative aspect-video overflow-hidden">
                     {card.image ? (
@@ -118,7 +118,7 @@ export function BlogSection({
           </AnimateGroup>
 
           <FadeIn delay={0.2} className="text-center pt-4">
-            <Button variant="outline" size="lg" render={<Link href="/blog" />}>
+            <Button variant="outline" size="lg" render={<Link prefetch={false} href="/blog" />}>
               Tüm Yazıları Gör
             </Button>
           </FadeIn>

@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
     return (
       <article className="container mx-auto px-4 py-16 max-w-3xl break-words overflow-x-hidden">
         <FadeIn direction="up">
-          <Button variant="ghost" className="mb-8 -ml-2" render={<Link href="/blog" />}>
+          <Button variant="ghost" className="mb-8 -ml-2" render={<Link prefetch={false} href="/blog" />}>
             {"← Blog'a Dön"}
           </Button>
 
@@ -132,13 +132,14 @@ export default async function BlogPostPage({ params }: Props) {
 
       <article className="container mx-auto px-4 py-16 max-w-3xl break-words overflow-x-hidden">
         <FadeIn direction="up">
-          <Button variant="ghost" className="mb-8 -ml-2" render={<Link href="/blog" />}>
+          <Button variant="ghost" className="mb-8 -ml-2" render={<Link prefetch={false} href="/blog" />}>
             {"← Blog'a Dön"}
           </Button>
 
           <div className="flex items-center gap-3 mb-4">
             {post.category && (
               <Link
+                prefetch={false}
                 href={post.category.slug?.current ? `/blog?category=${post.category.slug.current}` : "/blog"}
                 className="text-xs font-medium px-3 py-1 bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"
               >
@@ -194,7 +195,7 @@ export default async function BlogPostPage({ params }: Props) {
               <h2 className="text-2xl mb-8">İlgili Yazılar</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {relatedPosts.map((rPost: BlogPost) => (
-                  <Link key={rPost.slug?.current} href={`/blog/${rPost.slug?.current}`} className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <Link prefetch={false} key={rPost.slug?.current} href={`/blog/${rPost.slug?.current}`} className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <article className="overflow-hidden h-full flex flex-col">
                       <div className="relative aspect-[4/3] overflow-hidden mb-4 border bg-muted">
                         {rPost.mainImage ? (

@@ -72,7 +72,7 @@ export default async function ProjectsHubPage() {
             <p className="text-ivory/70 mb-8 max-w-xl mx-auto">
               Hayalinizdeki organizasyonu birlikte planlayalım — hemen iletişime geçin.
             </p>
-            <Button size="lg" render={<Link href={pageData.ctaLink} />}>
+            <Button size="lg" render={<Link prefetch={false} href={pageData.ctaLink} />}>
               {pageData.ctaLabel}
             </Button>
           </FadeIn>
